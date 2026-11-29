@@ -14,19 +14,19 @@
 
 ### `SIDE A` &nbsp;収録曲
 
-| Tr. | 曲目 | ジャンル | ライナーノーツ |
-| :-: | :-- | :-- | :-- |
-| `01` | [**遠征手帳** · Ensei Techo](https://github.com/Herz1/ensei-techo) | Next.js · MapLibre | 赴日观演用：演出发现、官方购票跳转、远征行程与 ICS 日历 |
-| `02` | [**Project Archive**](https://herz1.github.io/project-archive/) · [src](https://github.com/Herz1/project-archive) | Three.js | 我的展示主页：分光入口 + 三维档案，收录全部公开项目 |
-| `03` | [**爱弥斯应援站**](https://herz1.github.io/aemeath-fan-site/) · [src](https://github.com/Herz1/aemeath-fan-site) | 鸣潮 · 中 / 日 / 英 | 《鸣潮》爱弥斯（エイメス）非官方三语应援站 |
-| `04` | [**达妮娅应援站**](https://herz1.github.io/denia-fan-site/) · [src](https://github.com/Herz1/denia-fan-site) | 鸣潮 | До свидания —— 直到下次再见 |
-| `05` | [**八木海莉应援站**](https://herz1.github.io/kaeri-yagi-fan-site-development/) · [src](https://github.com/Herz1/kaeri-yagi-fan-site-development) | React · Vite | 打卡、留言与试听；数据只存在访客自己的浏览器里 |
-| `06` | [**幻想郷通信**](https://herz1.github.io/hrez1yun/) · [src](https://github.com/Herz1/hrez1yun) | 静态 · 零依赖 | 东方 Project 风博客：昼夜场景、环境弹幕与桌宠 |
-| `07` | [**兔山手帖**](https://herz1.github.io/) · [src](https://github.com/Herz1/herz1.github.io) | 静态 · Web Audio | 《玉子市场》风博客；八音盒 BGM 由浏览器现场合成，仓库里没有音频文件 |
+| Tr. | 曲目 | ジャンル | ライナーノーツ | 源 |
+| :-: | :-- | :-- | :-- | :-: |
+| `01` | [**遠征手帳**](https://github.com/Herz1/ensei-techo) | Next.js | 赴日观演：演出发现、官方购票跳转、远征行程与 ICS 日历 | [↗](https://github.com/Herz1/ensei-techo) |
+| `02` | [**Project Archive**](https://herz1.github.io/project-archive/) | Three.js | 我的展示主页：分光入口 + 三维档案，收录全部公开项目 | [↗](https://github.com/Herz1/project-archive) |
+| `03` | [**爱弥斯应援站**](https://herz1.github.io/aemeath-fan-site/) | 鸣潮 | 《鸣潮》爱弥斯（エイメス）非官方应援站，中 / 日 / 英三语 | [↗](https://github.com/Herz1/aemeath-fan-site) |
+| `04` | [**达妮娅应援站**](https://herz1.github.io/denia-fan-site/) | 鸣潮 | До свидания —— 直到下次再见 | [↗](https://github.com/Herz1/denia-fan-site) |
+| `05` | [**八木海莉应援站**](https://herz1.github.io/kaeri-yagi-fan-site-development/) | React | 打卡、留言与试听；数据只存在访客自己的浏览器里 | [↗](https://github.com/Herz1/kaeri-yagi-fan-site-development) |
+| `06` | [**幻想郷通信**](https://herz1.github.io/hrez1yun/) | 零依赖 | 东方 Project 风博客：昼夜场景、环境弹幕与桌宠 | [↗](https://github.com/Herz1/hrez1yun) |
+| `07` | [**兔山手帖**](https://herz1.github.io/) | Web Audio | 《玉子市场》风博客；八音盒 BGM 是浏览器现场合成的 | [↗](https://github.com/Herz1/herz1.github.io) |
 
 ### `CREDITS` &nbsp;制作環境
 
-| | |
+| パート | 担当 |
 | :-- | :-- |
 | **編曲** <sub>orchestration</sub> | Claude 当总监 · Gemini 审查和出点子 · Codex 写后端 —— 本机三方协作管线 |
 | **映像** <sub>visuals</sub> | Three.js / WebGL · Blender 5 · FFmpeg NVENC · 用代码渲染的 MV |
@@ -40,7 +40,7 @@
 
 > 老 CD 会把隐藏曲目藏在第 1 轨之前的负时间里，要倒带才听得到。这些项目还没到能放源码的时候。
 
-| | 代号 | 一句话 |
+| Tr. | 代号 | 一句话 |
 | :-: | :-- | :-- |
 | `00-1` | `wuwa-web-world` | 鸣潮 Web 3D 开放世界：Three.js 实时场景与角色实模 |
 | `00-2` | `tokyo-after-dark` | 东京深夜：居民、交通与电车时刻表的夜间城市模拟 |

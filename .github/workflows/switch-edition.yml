@@ -1,0 +1,69 @@
+name: Switch profile edition
+
+# One-click switch between the two README editions (see EDITIONS.md).
+# 1. Saves what is on main now back to its own edition-* branch (keeps your edits).
+# 2. Copies the chosen edition-* branch onto main (workflow files are shared and never touched).
+# 3. Redraws that edition's artwork.
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: 'cd = 同人 CD 版 HZ-0283 · classic = 原版'
+        type: choice
+        options: [cd, classic]
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-edition-switch
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.swap.outputs.changed }}
+    steps:
+      - name: Check out main with history
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Swap editions
+        id: swap
+        env:
+          TARGET: ${{ inputs.edition }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          CURRENT=$(tr -d '[:space:]' < EDITION 2>/dev/null || echo classic)
+          if [ "$CURRENT" = "$TARGET" ]; then
+            echo "Already on the $TARGET edition."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git fetch origin "edition-$TARGET"
+          # 1. keep the live state of the current edition
+          git push --force origin "HEAD:refs/heads/edition-$CURRENT"
+          # 2. bring in the target edition, leaving shared workflow files alone
+          git ls-tree -r --name-only "origin/edition-$TARGET" | grep -v '^\.github/workflows/' > /tmp/target
+          git ls-files | grep -v '^\.github/workflows/' | sort > /tmp/live
+          sort /tmp/target -o /tmp/target
+          comm -23 /tmp/live /tmp/target | xargs -r -d '\n' git rm -q --
+          xargs -a /tmp/target -d '\n' git checkout "origin/edition-$TARGET" --
+          echo "$TARGET" > EDITION
+          git add -A
+          git commit -m "Switch profile edition: $CURRENT → $TARGET"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  redraw:
+    needs: switch
+    if: needs.switch.outputs.changed == 'true'
+    uses: ./.github/workflows/profile.yml
+    permissions:
+      contents: write

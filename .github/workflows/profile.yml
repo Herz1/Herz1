@@ -1,12 +1,17 @@
 name: Refresh profile artwork
 
+# Shared by both editions (see EDITIONS.md). The EDITION file decides what to draw:
+#   cd      — HZ-0283 doujin-CD edition: colophon reprint + vermilion snake
+#   classic — original edition: stats card, snake, Pac-Man, Breakout, 3D city
+
 on:
   schedule:
     - cron: '17 20 * * *' # 04:17 Asia/Singapore; GitHub schedules may be delayed.
   workflow_dispatch:
+  workflow_call:
   push:
     branches: [main]
-    paths: ['.github/workflows/profile.yml', 'scripts/**']
+    paths: ['.github/workflows/profile.yml', 'scripts/**', 'EDITION']
 
 permissions:
   contents: write
@@ -22,14 +27,32 @@ jobs:
     steps:
       - name: Check out profile
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main # also correct when called right after an edition switch
 
-      - name: Refresh public statistics
+      - name: Read edition
+        id: edition
+        run: echo "name=$(tr -d '[:space:]' < EDITION 2>/dev/null || echo classic)" >> "$GITHUB_OUTPUT"
+
+      - name: Refresh public data card
         run: python3 scripts/refresh_snapshot.py --username "$PROFILE_USERNAME"
         env:
           PROFILE_USERNAME: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Generate contribution snake
+      - name: Generate contribution snake (CD edition)
+        if: steps.edition.outputs.name == 'cd'
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake.svg?color_snake=#B83B32&color_dots=#ebe5d8,#e2c7a6,#cf9a6b,#b0643c,#7d3a23
+            assets/snake-dark.svg?palette=github-dark&color_snake=#C84B3C&color_dots=#1b1916,#4a2c22,#7a3d2c,#b0533c,#e0805f
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Generate contribution snake (classic edition)
+        if: steps.edition.outputs.name != 'cd'
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -40,35 +63,48 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Generate Pac-Man and Breakout
+        if: steps.edition.outputs.name != 'cd'
         uses: abozanona/pacman-contribution-graph@294c47eff28a41339a279107ae771b5fa020037a
         with:
           github_user_name: ${{ github.repository_owner }}
           games: 'pacman,breakout'
 
       - name: Generate 3D contribution city
+        if: steps.edition.outputs.name != 'cd'
         uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39
         env:
           GITHUB_TOKEN: ${{ github.token }}
           USERNAME: ${{ github.repository_owner }}
 
-      - name: Collect and validate artwork
+      - name: Collect classic games
+        if: steps.edition.outputs.name != 'cd'
         run: |
           cp dist/pacman-contribution-graph*.svg assets/
           cp dist/breakout-contribution-graph*.svg assets/
           cp profile-3d-contrib/profile-night-rainbow.svg assets/city-dark.svg
           cp profile-3d-contrib/profile-green-animate.svg assets/city.svg
+
+      - name: Validate artwork
+        env:
+          EDITION: ${{ steps.edition.outputs.name }}
+        run: |
           python3 - <<'PY'
+          import os
           from pathlib import Path
           import xml.etree.ElementTree as ET
-          required = ['header.svg', 'typing.svg', 'stack.svg', 'snapshot.svg',
-                      'snake.svg', 'snake-dark.svg', 'city.svg', 'city-dark.svg',
-                      'pacman-contribution-graph.svg', 'pacman-contribution-graph-dark.svg',
-                      'breakout-contribution-graph.svg', 'breakout-contribution-graph-dark.svg']
+          if os.environ['EDITION'] == 'cd':
+              required = ['header-light.svg', 'header-dark.svg', 'colophon-light.svg', 'colophon-dark.svg',
+                          'snake.svg', 'snake-dark.svg']
+          else:
+              required = ['header.svg', 'typing.svg', 'stack.svg', 'snapshot.svg',
+                          'snake.svg', 'snake-dark.svg', 'city.svg', 'city-dark.svg',
+                          'pacman-contribution-graph.svg', 'pacman-contribution-graph-dark.svg',
+                          'breakout-contribution-graph.svg', 'breakout-contribution-graph-dark.svg']
           for name in required:
               path = Path('assets') / name
               assert path.stat().st_size > 100, f'Empty artwork: {path}'
               assert ET.parse(path).getroot().tag.endswith('svg'), f'Invalid SVG: {path}'
-          print(f'Validated {len(required)} profile images')
+          print(f"Validated {len(required)} images for the {os.environ['EDITION']} edition")
           PY
 
       - name: Publish generated images
@@ -78,5 +114,5 @@ jobs:
           git add assets/
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh profile artwork [skip ci]'
-            git push
+            git push origin HEAD:main
           fi

@@ -1,76 +1,74 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/header.svg" width="100%" alt="Herz1 — A little code. A little curiosity." />
-  <img src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/typing.svg" width="100%" alt="Ideas into code. One commit at a time." />
-</p>
+<a href="https://herz1.github.io/project-archive/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/header-dark.svg" />
+    <img src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/header-light.svg" width="100%" alt="HERZ1 · HZ-0283 — 深夜の演算と、推しへの遠征。把喜欢的事，写成能打开的页面。" />
+  </picture>
+</a>
 
-<p align="center">把想法写成代码，把喜欢的事做成作品。</p>
-
 <p align="center">
-  <a href="https://herz1.github.io/">个人博客</a> &nbsp; / &nbsp;
-  <a href="https://github.com/Herz1?tab=repositories">我的项目</a> &nbsp; / &nbsp;
+  <a href="https://herz1.github.io/project-archive/"><b>展示主页</b> Project Archive</a> &nbsp;·&nbsp;
+  <a href="https://herz1.github.io/">兔山手帖</a> &nbsp;·&nbsp;
+  <a href="https://herz1.github.io/hrez1yun/">幻想郷通信</a> &nbsp;·&nbsp;
   <a href="https://github.com/Herz1/ensei-techo">遠征手帳</a>
 </p>
 
-### 🧩 Toolbox
+### `DISC 1` &nbsp;収録曲
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/stack.svg" alt="TypeScript, JavaScript, React, Next.js, Tailwind CSS, Three.js, HTML, CSS, Git and GitHub" />
-</p>
+| Tr. | 曲名 | ジャンル | ライナーノーツ | Src |
+| :-: | :-- | :-- | :-- | :-: |
+| `01` | **遠征手帳** | Next.js | 赴日观演：演出发现、官方购票跳转、远征行程与 ICS 日历 | [↗](https://github.com/Herz1/ensei-techo) |
+| `02` | [**展示主页**](https://herz1.github.io/project-archive/) | Three.js | 分光入口 + 三维档案，收录全部公开项目 | [↗](https://github.com/Herz1/project-archive) |
+| `03` | [**爱弥斯应援站**](https://herz1.github.io/aemeath-fan-site/) | 鸣潮 | 《鸣潮》爱弥斯非官方应援站，中 / 日 / 英 | [↗](https://github.com/Herz1/aemeath-fan-site) |
+| `04` | [**达妮娅应援站**](https://herz1.github.io/denia-fan-site/) | 鸣潮 | До свидания —— 直到下次再见 | [↗](https://github.com/Herz1/denia-fan-site) |
+| `05` | [**八木海莉应援站**](https://herz1.github.io/kaeri-yagi-fan-site-development/) | React | 打卡、留言与试听，数据只存在本地 | [↗](https://github.com/Herz1/kaeri-yagi-fan-site-development) |
+| `06` | [**幻想郷通信**](https://herz1.github.io/hrez1yun/) | 零依赖 | 东方 Project 风博客：昼夜场景、环境弹幕与桌宠 | [↗](https://github.com/Herz1/hrez1yun) |
+| `07` | [**兔山手帖**](https://herz1.github.io/) | 零依赖 | 《玉子市场》风博客，八音盒 BGM 现场合成 | [↗](https://github.com/Herz1/herz1.github.io) |
 
-### ✨ A few things I've made
+### `CREDITS` &nbsp;クレジット
 
-| 项目 | 关于它 |
-| :--- | :--- |
-| 🎫 [遠征手帳 · Ensei Techo](https://github.com/Herz1/ensei-techo) | 日本现场演出发现、票务跳转与远征计划管理 |
-| 📝 [Personal Blog](https://herz1.github.io/) | 我的个人博客 |
+| パート | 担当 |
+| :-- | :-- |
+| **編曲** <sub>orchestration</sub> | 本机多智能体分工：一个当总监拍板，一个审查出点子，一个写后端 |
+| **映像** <sub>visuals</sub> | Three.js / WebGL · Blender 5 · FFmpeg NVENC · 用代码渲染的 MV |
+| **翻訳** <sub>localization</sub> | 漫画嵌字、字幕时间轴与配音，自己搭的工具链 |
+| **演奏** <sub>frontend</sub> | TypeScript · React · Next.js · Vite · 手写 SVG |
 
-### 📊 The public side of my GitHub
+<sub>方針：Local-first。数据留在自己的机器上，能离线就离线。</sub>
 
-<img src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/snapshot.svg" width="100%" alt="Public GitHub statistics and repository language distribution, refreshed daily" />
+<details>
+<summary><b><code>TRACK 00</code></b> &nbsp;隠しトラック · 还没公开的在研项目</summary>
+<br />
 
-### 🐍 Every little square counts
+> 老 CD 会把隐藏曲目藏在第 1 轨之前的 pre-gap 里：播到第 1 轨开头再按住 ⏪ 往回倒，才听得到。这些项目还没到能放源码的时候。
+
+| Tr. | 仮題 | メモ |
+| :-: | :-- | :-- |
+| `00-1` | `wuwa-web-world` | 鸣潮 Web 3D 开放世界：Three.js 实时场景与角色实模 |
+| `00-2` | `tokyo-after-dark` | 东京深夜：居民、交通与电车时刻表的夜间城市模拟 |
+| `00-3` | `showa-era-museum` | 昭和町屋博物馆：架空昭和小镇、主题展馆与集章 |
+| `00-4` | `manga-localization-pipeline` | 漫画汉化管线：按页映射、断点续作与质量核验 |
+| `00-5` | `kaibun-director` | 怪文书导演台：同人短视频的半自动 / 全自动制作台 |
+| `00-6` | `283-story-studio` | AI 辅助的同人故事与视觉小说管线 |
+| `00-7` | `agent-trio` | Claude × Gemini × Codex 本地多智能体编排 |
+
+</details>
+
+<details>
+<summary><b><code>BONUS</code></b> &nbsp;草を食べる蛇 · 贡献图</summary>
+<br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/snake.svg" />
   <img alt="A snake eating Herz1's GitHub contribution squares" src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/snake.svg" width="100%" />
 </picture>
 
-<details>
-<summary>👾 再开一局：吃豆人 & 打砖块</summary>
-<br />
-
-**Pac-Man · 吃掉每一份贡献**
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/pacman-contribution-graph-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/pacman-contribution-graph.svg" />
-  <img alt="Pac-Man playing on Herz1's contribution calendar" src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/pacman-contribution-graph.svg" width="100%" />
-</picture>
-
-**Breakout · 把贡献格子变成砖块**
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/breakout-contribution-graph-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/breakout-contribution-graph.svg" />
-  <img alt="Breakout playing on Herz1's contribution calendar" src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/breakout-contribution-graph.svg" width="100%" />
-</picture>
-
-</details>
-
-<details>
-<summary>🌃 换个角度：我的 3D 贡献城市</summary>
-<br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/city-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/city.svg" />
-  <img alt="Herz1's GitHub contributions rendered as a 3D city" src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/city.svg" width="100%" />
-</picture>
-
 </details>
 
 <br />
-<p align="center"><sub>Made of curiosity & commits.</sub></p>
 
-<!-- Animation credits: Platane/snk · abozanona/pacman-contribution-graph · yoshi389111/github-profile-3d-contrib. Icons: tandpfun/skill-icons. -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/colophon-dark.svg" />
+  <img src="https://raw.githubusercontent.com/Herz1/Herz1/main/assets/colophon-light.svg" width="100%" alt="奥付 · HZ-0283 — 発行 Herz1 / 組版 Claude · Gemini · Codex / 印刷 GitHub Actions，每天重版一次" />
+</picture>
+
+<!-- Artwork: scripts/build_artwork.py (type outlined from Shippori Mincho B1 and Source Han Serif SC, both SIL OFL 1.1). Snake: Platane/snk. Switch editions: Actions → Switch profile edition. -->

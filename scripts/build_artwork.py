@@ -283,9 +283,9 @@ def main():
     jp, sc = Font(args.jp), Font(args.sc)
     print("EAN-13:", ean13(EAN_BODY)[0])
     for theme, tokens in THEMES.items():
-        (ROOT / "assets" / f"header-{theme}.svg").write_text(header(jp, sc, tokens), encoding="utf-8")
+        (ROOT / "scripts" / f"header-flat.{theme}.svg").write_text(header(jp, sc, tokens), encoding="utf-8")
         (ROOT / "scripts" / f"colophon.{theme}.svg").write_text(colophon(jp, sc, tokens), encoding="utf-8")
-    print("built header-{light,dark}.svg and colophon templates")
+    print("built flat header reference (scripts/header-flat.*.svg) and colophon templates")
 
 
 if __name__ == "__main__":
